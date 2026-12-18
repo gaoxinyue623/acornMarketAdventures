@@ -177,6 +177,7 @@ func _on_start_adventure_pressed() -> void:
 	# 1. 开启全新冒险：重置运行时经济与能力埋点数据，并写入玩家选定的全局难度
 	EconomyManager.reset_economy()
 	MarketManager.reset_market()
+	InventoryManager.reset_inventory()
 	AnalyticsManager.reset_analytics()
 	EventBus.set_global_difficulty(selected_difficulty)
 

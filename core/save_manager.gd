@@ -33,6 +33,7 @@ func save_game() -> bool:
 		"current_day": EconomyManager.get_current_day(),
 		"difficulty": EventBus.global_difficulty,
 		"economy": EconomyManager.export_save_data(),
+		"inventory": InventoryManager.export_save_data(),
 		"market": _build_market_payload(),
 		"analytics": AnalyticsManager.export_save_data(),
 	}
@@ -108,9 +109,14 @@ func load_game() -> bool:
 	var market_payload: Dictionary = (
 		data.get("market", {}) if typeof(data.get("market", {})) == TYPE_DICTIONARY else {}
 	)
+	# 背包：旧存档没有该字段时按空背包处理（restore_save_data 内部会做好类型兜底）
+	var inventory_payload: Dictionary = (
+		data.get("inventory", {}) if typeof(data.get("inventory", {})) == TYPE_DICTIONARY else {}
+	)
 
 	EventBus.set_global_difficulty(loaded_difficulty)
 	EconomyManager.restore_save_data(economy_payload, loaded_day)
+	InventoryManager.restore_save_data(inventory_payload)
 	_restore_market_section(market_payload, loaded_day)
 	AnalyticsManager.restore_save_data(analytics_payload)
 
