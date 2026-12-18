@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/shop_panel/shop_panel.gd" id="1_shop_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_fox.png" id="3_fox_merchant"]
+[ext_resource type="Texture2D" path="res://data/items/icons/icon_acorn_coin.png" id="4_acorn_icon"]
+
+[node name="ShopPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.1, 0.07, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(960, 620)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BannerRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="MerchantPortrait" type="TextureRect" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+texture = ExtResource("3_fox_merchant")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBox/BannerRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 24
+text = "橡果集市杂货铺"
+
+[node name="SubLabel" type="Label" parent="CenterContainer/PanelContainer/VBox/BannerRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "狐狸老板：“今早的行情比天气变得还快，买之前先比一比价！”"
+
+[node name="AcornBadge" type="TextureRect" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("4_acorn_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WalletLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 18
+text = "当前钱包橡果: 100"
+
+[node name="SectionLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "今日货架 · 第 1 天 · 共 6 种商品"
+
+[node name="ItemScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 370)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemList" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBox/ItemScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TipLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "买卖请比一比今日单价与自己的买入均价。"
+autowrap_mode = 3
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/PanelContainer/VBox/BottomRow"]
+custom_minimum_size = Vector2(168, 38)
+layout_mode = 2
+focus_mode = 0
+text = "离开杂货铺"
+
+[node name="ToastLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

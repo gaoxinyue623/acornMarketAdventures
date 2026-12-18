@@ -6,6 +6,9 @@ extends Control
 ## 点击“开始冒险”后跳转的目标主城场景路径
 const ACORN_MARKET_SCENE_PATH: String = "res://scenes/acorn_market/acorn_market.tscn"
 
+## 杂货铺脚本引用：用 preload 常量调用其静态方法，避免依赖编辑器生成的全局类名缓存
+const SHOP_PANEL_SCRIPT: Script = preload("res://ui/shop_panel/shop_panel.gd")
+
 ## 各难度模式的风味说明文案
 const DIFFICULTY_DESCRIPTIONS: Dictionary = {
 	MinigameBase.Difficulty.EXPLORE: "当前已选【探索模式】：轻松漫步集市，体验基础性价比与满减凑整乐趣。",
@@ -179,6 +182,8 @@ func _on_start_adventure_pressed() -> void:
 	MarketManager.reset_market()
 	InventoryManager.reset_inventory()
 	AnalyticsManager.reset_analytics()
+	# 清空杂货铺“交易日 + 商品”埋点去重缓存，保证新周目第一天能正常获得交易洞察
+	SHOP_PANEL_SCRIPT.reset_trade_insight_cache()
 	EventBus.set_global_difficulty(selected_difficulty)
 
 	# 2. 跳转进入主城《橡果集市》场景

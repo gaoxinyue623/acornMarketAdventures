@@ -14,6 +14,7 @@ extends Control
 	"journal": "res://ui/journal_panel/journal_panel.tscn",
 	"dialogue": "res://ui/dialogue_panel/dialogue_panel.tscn",
 	"daily_news": "res://ui/news_panel/news_panel.tscn",
+	"shop": "res://ui/shop_panel/shop_panel.tscn",
 }
 
 ## 通关基础奖励折算比例（最终奖励 = score * reward_ratio * difficulty）
@@ -95,7 +96,7 @@ func _on_minigame_finished(result: Dictionary) -> void:
 	var reward_acorns: int = 0
 
 	# 通关且非纯功能面板（金库/手账/对话/晨报）时，根据表现得分与难度发放橡果奖励
-	var is_functional_panel: bool = game_id in ["vault", "journal", "dialogue", "daily_news"]
+	var is_functional_panel: bool = game_id in ["vault", "journal", "dialogue", "daily_news", "shop"]
 	if is_win and score > 0 and not is_functional_panel:
 		reward_acorns = maxi(10, roundi(float(score) * score_to_acorn_ratio * float(difficulty)))
 		EconomyManager.add_acorns(reward_acorns, "完成挑战 [%s] 奖励" % game_id)

@@ -14,6 +14,8 @@ extends Control
 @export var journal_button: Button
 ## 状态栏旁的《每日晨报》回看按钮引用（留空时自动查找同级 NewsButton 或自动生成）
 @export var news_button: Button
+## 状态栏旁的杂货铺入口按钮引用（留空时自动查找同级 ShopButton 或自动生成）
+@export var shop_button: Button
 
 ## 晨报脚本引用：用 preload 常量而非全局类名，避免依赖编辑器生成的全局类名缓存
 const NEWS_PANEL_SCRIPT: Script = preload("res://ui/news_panel/news_panel.gd")
@@ -32,6 +34,7 @@ func _ready() -> void:
 	_resolve_target_label()
 	_setup_journal_button()
 	_setup_news_button()
+	_setup_shop_button()
 
 	_current_day = maxi(initial_day, EconomyManager.get_current_day())
 	_energy = initial_energy
@@ -164,6 +167,35 @@ func _on_news_button_pressed() -> void:
 
 
 # ==============================================================================
+# “杂货铺”入口按钮绑定与事件派发
+# ==============================================================================
+
+func _setup_shop_button() -> void:
+	if shop_button == null:
+		shop_button = get_node_or_null("ShopButton") as Button
+	if shop_button == null and get_parent() != null:
+		shop_button = get_parent().get_node_or_null("ShopButton") as Button
+
+	# 若外层场景未预置按钮，则在晨报按钮左侧自动生成“杂货铺”入口
+	if shop_button == null and get_parent() != null:
+		var auto_btn := Button.new()
+		auto_btn.name = "ShopButton"
+		auto_btn.text = "杂货铺"
+		auto_btn.position = Vector2(878, 12)
+		auto_btn.custom_minimum_size = Vector2(116, 38)
+		get_parent().add_child.call_deferred(auto_btn)
+		shop_button = auto_btn
+
+	if is_instance_valid(shop_button):
+		shop_button.pressed.connect(_on_shop_button_pressed)
+
+
+## 打开动态杂货铺货架，查看今日单价并买入 / 卖出
+func _on_shop_button_pressed() -> void:
+	EventBus.minigame_requested.emit("shop", 1, {"source": "hud"})
+
+
+# ==============================================================================
 # 弹窗开关时的快捷入口禁用 / 恢复
 # ==============================================================================
 
@@ -172,6 +204,8 @@ func _set_shortcut_buttons_disabled(disabled: bool) -> void:
 		journal_button.disabled = disabled
 	if is_instance_valid(news_button):
 		news_button.disabled = disabled
+	if is_instance_valid(shop_button):
+		shop_button.disabled = disabled
 
 
 func _on_minigame_requested(_game_id: String, _difficulty: int, _context: Dictionary) -> void:
