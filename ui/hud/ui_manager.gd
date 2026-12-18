@@ -13,6 +13,7 @@ extends Control
 	"vault": "res://ui/vault_panel/vault_panel.tscn",
 	"journal": "res://ui/journal_panel/journal_panel.tscn",
 	"dialogue": "res://ui/dialogue_panel/dialogue_panel.tscn",
+	"daily_news": "res://ui/news_panel/news_panel.tscn",
 }
 
 ## 通关基础奖励折算比例（最终奖励 = score * reward_ratio * difficulty）
@@ -20,6 +21,10 @@ extends Control
 
 ## 当前正在运行的弹窗实例引用（用于防重入拦截）
 var _active_minigame: Node = null
+
+## 等待播报的《每日晨报》天数（0 表示无待播报内容）
+## 跨日结算发生时若仍有弹窗开启（例如金库面板），先记下来，等弹窗关闭后再补弹
+var _pending_daily_news_day: int = 0
 
 
 func _ready() -> void:
@@ -29,6 +34,7 @@ func _ready() -> void:
 
 	EventBus.minigame_requested.connect(_on_minigame_requested)
 	EventBus.minigame_finished.connect(_on_minigame_finished)
+	EventBus.day_advanced.connect(_on_day_advanced)
 
 
 # ==============================================================================
@@ -88,8 +94,9 @@ func _on_minigame_finished(result: Dictionary) -> void:
 	var tags_earned: Dictionary = result.get("tags_earned", {})
 	var reward_acorns: int = 0
 
-	# 通关且非纯功能面板（金库/手账/对话）时，根据表现得分与难度发放橡果奖励
-	if is_win and score > 0 and game_id != "vault" and game_id != "journal" and game_id != "dialogue":
+	# 通关且非纯功能面板（金库/手账/对话/晨报）时，根据表现得分与难度发放橡果奖励
+	var is_functional_panel: bool = game_id in ["vault", "journal", "dialogue", "daily_news"]
+	if is_win and score > 0 and not is_functional_panel:
 		reward_acorns = maxi(10, roundi(float(score) * score_to_acorn_ratio * float(difficulty)))
 		EconomyManager.add_acorns(reward_acorns, "完成挑战 [%s] 奖励" % game_id)
 
@@ -98,10 +105,52 @@ func _on_minigame_finished(result: Dictionary) -> void:
 		% [game_id, str(is_win), score, reward_acorns, JSON.stringify(tags_earned)]
 	)
 
+	# 若有跨日晨报等待播报，等当前弹窗彻底结算完再补弹，避免与金库发芽弹窗抢焦点
+	_try_pop_pending_daily_news.call_deferred()
+
 
 func _on_active_instance_exited(exited_node: Node) -> void:
 	if _active_minigame == exited_node:
 		_active_minigame = null
+		_try_pop_pending_daily_news.call_deferred()
+
+
+# ==============================================================================
+# 《每日晨报》跨日自动播报
+# ==============================================================================
+
+## 新的一天开始（老橡树金库已完成利息结算）后，排队播报当天晨报。
+## 若此时金库/对话等弹窗仍打开着，则记录待播天数，等其关闭后再补弹。
+func _on_day_advanced(new_day: int) -> void:
+	if _is_save_restoring():
+		return
+
+	_pending_daily_news_day = maxi(1, new_day)
+	_try_pop_pending_daily_news.call_deferred()
+
+
+## 在没有其他弹窗占用 MinigameLayer 时，弹出待播报的《每日晨报》
+func _try_pop_pending_daily_news() -> void:
+	if _pending_daily_news_day <= 0:
+		return
+	if _active_minigame != null and is_instance_valid(_active_minigame):
+		return
+
+	var news_day: int = _pending_daily_news_day
+	_pending_daily_news_day = 0
+	_on_minigame_requested("daily_news", MinigameBase.Difficulty.EXPLORE, {
+		"day": news_day,
+		"auto_popup": true,
+		"source": "day_advanced",
+	})
+
+
+## 读档恢复期间会重放 day_advanced 信号，此时不应打断玩家弹晨报
+func _is_save_restoring() -> bool:
+	var save_mgr: Node = get_node_or_null("/root/SaveManager")
+	if save_mgr != null and "_is_loading" in save_mgr:
+		return bool(save_mgr.get("_is_loading"))
+	return false
 
 
 ## 加载异常时兜底发射结束信号，避免玩家角色因等待结束信号而一直锁定移动

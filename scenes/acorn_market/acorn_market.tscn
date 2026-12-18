@@ -284,7 +284,7 @@ texture = ExtResource("10_acorn_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HUDLabel" type="Label" parent="UI" node_paths=PackedStringArray("journal_button")]
+[node name="HUDLabel" type="Label" parent="UI" node_paths=PackedStringArray("journal_button", "news_button")]
 offset_left = 54.0
 offset_top = 16.0
 offset_right = 780.0
@@ -296,6 +296,15 @@ theme_override_font_sizes/font_size = 18
 text = "第 1 天 | 橡果: 100 | 金橡果: 0 | 体力: 100/100"
 script = ExtResource("4_hud_script")
 journal_button = NodePath("../JournalButton")
+news_button = NodePath("../NewsButton")
+
+[node name="NewsButton" type="Button" parent="UI"]
+offset_left = 1004.0
+offset_top = 11.0
+offset_right = 1110.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 16
+text = "晨报"
 
 [node name="JournalButton" type="Button" parent="UI"]
 offset_left = 1126.0

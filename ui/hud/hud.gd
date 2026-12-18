@@ -12,6 +12,11 @@ extends Control
 @export_group("快捷入口按钮")
 ## 右上角/状态栏旁的“思维手账”按钮引用（留空时自动查找同级 JournalButton 或自动生成）
 @export var journal_button: Button
+## 状态栏旁的《每日晨报》回看按钮引用（留空时自动查找同级 NewsButton 或自动生成）
+@export var news_button: Button
+
+## 晨报脚本引用：用 preload 常量而非全局类名，避免依赖编辑器生成的全局类名缓存
+const NEWS_PANEL_SCRIPT: Script = preload("res://ui/news_panel/news_panel.gd")
 
 var _current_day: int = 1
 var _acorns: int = 0
@@ -26,6 +31,7 @@ var _target_label: Label = null
 func _ready() -> void:
 	_resolve_target_label()
 	_setup_journal_button()
+	_setup_news_button()
 
 	_current_day = maxi(initial_day, EconomyManager.get_current_day())
 	_energy = initial_energy
@@ -128,11 +134,55 @@ func _on_journal_button_pressed() -> void:
 	EventBus.minigame_requested.emit("journal", 1, {})
 
 
+# ==============================================================================
+# “每日晨报”入口按钮绑定与事件派发
+# ==============================================================================
+
+func _setup_news_button() -> void:
+	if news_button == null:
+		news_button = get_node_or_null("NewsButton") as Button
+	if news_button == null and get_parent() != null:
+		news_button = get_parent().get_node_or_null("NewsButton") as Button
+
+	# 若外层场景未预置按钮，则在思维手账按钮左侧自动生成一个小小的“晨报”入口
+	if news_button == null and get_parent() != null:
+		var auto_btn := Button.new()
+		auto_btn.name = "NewsButton"
+		auto_btn.text = "晨报"
+		auto_btn.position = Vector2(1004, 12)
+		auto_btn.custom_minimum_size = Vector2(104, 38)
+		get_parent().add_child.call_deferred(auto_btn)
+		news_button = auto_btn
+
+	if is_instance_valid(news_button):
+		news_button.pressed.connect(_on_news_button_pressed)
+
+
+## 随时回看当天的《每日晨报》（跨日结算时也会由 UIManager 自动弹出）
+func _on_news_button_pressed() -> void:
+	EventBus.minigame_requested.emit("daily_news", 1, {"source": "hud"})
+
+
+# ==============================================================================
+# 弹窗开关时的快捷入口禁用 / 恢复
+# ==============================================================================
+
+func _set_shortcut_buttons_disabled(disabled: bool) -> void:
+	if is_instance_valid(journal_button):
+		journal_button.disabled = disabled
+	if is_instance_valid(news_button):
+		news_button.disabled = disabled
+
+
 func _on_minigame_requested(_game_id: String, _difficulty: int, _context: Dictionary) -> void:
-	if is_instance_valid(journal_button):
-		journal_button.disabled = true
+	_set_shortcut_buttons_disabled(true)
 
 
-func _on_minigame_finished(_result: Dictionary) -> void:
-	if is_instance_valid(journal_button):
-		journal_button.disabled = false
+func _on_minigame_finished(result: Dictionary) -> void:
+	_set_shortcut_buttons_disabled(false)
+
+	# 连续读报后完成低买高卖套利，点亮【#机会成本】洞察
+	NEWS_PANEL_SCRIPT.notify_arbitrage_settled(
+		str(result.get("game_id", "")),
+		bool(result.get("is_win", false))
+	)

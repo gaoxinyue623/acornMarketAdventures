@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/news_panel/news_panel.gd" id="1_news_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_section_banner"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.9569, 0.7686, 0.1882, 0.2)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2902, 0.2157, 0.1569, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="NewsPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_news_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.1, 0.07, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(860, 600)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MastheadLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 26
+text = "橡果集市晨报 · 第 1 天"
+horizontal_alignment = 1
+
+[node name="RuleLine" type="ColorRect" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.29, 0.2157, 0.1569, 0.55)
+
+[node name="HeadlineLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 20
+text = "今日头条大标题"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BodyLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "播报正文"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="SectionLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_section_banner")
+text = "今日行情速览"
+horizontal_alignment = 1
+
+[node name="PriceScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PriceList" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBox/PriceScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TipLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "连续读报进度：0 / 2 天"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="KnownBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "知晓行情"
