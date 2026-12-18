@@ -170,6 +170,50 @@ horizontal_alignment = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerBakeryShop"]
 shape = SubResource("CircleShape2D_stall_trigger")
 
+[node name="TriggerAcornGrocery" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(935, 505)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_trigger_script")
+minigame_id = "shop"
+difficulty = 1
+follow_global_difficulty = false
+prompt_text = "按 E 进入橡果杂货铺"
+prompt_label = NodePath("PromptLabel")
+
+[node name="GroceryMerchantNPC" type="Sprite2D" parent="TriggerAcornGrocery"]
+position = Vector2(-22, -8)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("8_fox_npc")
+
+[node name="StallSignLabel" type="Label" parent="TriggerAcornGrocery"]
+offset_left = -70.0
+offset_top = -92.0
+offset_right = 70.0
+offset_bottom = -64.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "杂货铺"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="TriggerAcornGrocery"]
+visible = false
+offset_left = -125.0
+offset_top = -54.0
+offset_right = 125.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 进入橡果杂货铺"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerAcornGrocery"]
+shape = SubResource("CircleShape2D_stall_trigger")
+
 [node name="TriggerFountainPipe" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
 position = Vector2(625, 548)
 collision_layer = 4
