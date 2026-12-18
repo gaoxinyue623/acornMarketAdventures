@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/journal_panel/journal_panel.gd" id="1_journal_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+[ext_resource type="Script" path="res://ui/journal_panel/radar_chart.gd" id="3_radar_script"]
+[ext_resource type="Texture2D" path="res://data/items/icons/icon_acorn_coin.png" id="4_acorn_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eval_banner"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9569, 0.7686, 0.1882, 0.18)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2902, 0.2157, 0.1569, 0.45)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="JournalPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_journal_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.1, 0.07, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(660, 540)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="AcornBadge" type="TextureRect" parent="CenterContainer/PanelContainer/VBox/HeaderRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_acorn_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 24
+text = "思维手账 · 多维能力报告"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "累计收集思维洞察：0 点（刻度上限：100）"
+horizontal_alignment = 1
+
+[node name="RadarChart" type="Control" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(540, 290)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_radar_script")
+
+[node name="EvaluationLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_eval_banner")
+text = "当前冒险评价：【初入集市的见习旅人】"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "合上手账（关闭）"

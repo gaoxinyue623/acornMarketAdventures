@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/logic_pipe_connect/pipe_connect.gd" id="1_pipe_connect_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+
+[node name="PipeConnectGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pipe_connect_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.1, 0.07, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(680, 560)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/BoardPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/BoardPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/BoardPanel/Margin/RootVBox/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 22
+text = "《魔法管道连接》· 难度Ⅰ (3×3)"
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/BoardPanel/Margin/RootVBox/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "连通左上角【泉水起点】与右下角【橡果花】，滋养集市中心喷泉！"
+
+[node name="MovesLabel" type="Label" parent="CenterContainer/BoardPanel/Margin/RootVBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4196, 0.6824, 0.4314, 1)
+theme_override_font_sizes/font_size = 16
+text = "旋转步数：0"
+
+[node name="DebugBar" type="HBoxContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox/HeaderRow"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GridCenter" type="CenterContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PipeGrid" type="GridContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox/GridCenter"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterContainer/BoardPanel/Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/BoardPanel/Margin/RootVBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击管道顺时针旋转 90°，将泉水引向橡果花！"
+autowrap_mode = 3
+
+[node name="ResetBtn" type="Button" parent="CenterContainer/BoardPanel/Margin/RootVBox/FooterRow"]
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+text = "重新布管"
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/BoardPanel/Margin/RootVBox/FooterRow"]
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+text = "暂时离开"

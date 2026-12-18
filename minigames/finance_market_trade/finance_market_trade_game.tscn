@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/finance_market_trade/finance_market_trade_game.gd" id="1_trade_game"]
+[ext_resource type="Resource" path="res://minigames/finance_market_trade/default_market_skin.tres" id="2_default_skin"]
+
+[node name="FinanceMarketTradeGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_trade_game")
+skin = ExtResource("2_default_skin")

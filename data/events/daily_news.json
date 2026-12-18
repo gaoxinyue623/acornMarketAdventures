@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "news_events": [
+    {
+      "id": "squirrel_baking_contest",
+      "title": "松鼠商会举办年度烘焙大赛！",
+      "content": "清晨的橡果广场已经支起了十二座香喷喷的石砌烤炉，各村的小动物糕点师正急着扫空货架准备大显身手。想要烤出松软甜美的橡果蛋糕，面点坊和蜂巢摊位今天恐怕要被挤得水泄不通咯！",
+      "price_modifiers": {
+        "flour": 1.4,
+        "honey": 1.25
+      },
+      "duration_days": 2,
+      "insight_hint": "#供需关系"
+    },
+    {
+      "id": "foggy_swamp_spores",
+      "title": "迷雾沼泽飘来一阵催嚏花粉风！",
+      "content": "昨夜西南风把潮湿山谷里的痒痒草孢子吹进了小镇，连守门的大棕熊早上都连打了五个喷嚏。草药铺门口排起了长队，而夜间采药的队伍也把照明物资视为紧俏行囊。",
+      "price_modifiers": {
+        "herb": 1.45,
+        "torch": 1.2
+      },
+      "duration_days": 1,
+      "insight_hint": "#供需关系"
+    },
+    {
+      "id": "clover_valley_honey_harvest",
+      "title": "三叶草谷迎来罕见大丰收！",
+      "content": "温暖的阳光让三叶草开了满山坡，忙碌的小蜜蜂们把树洞蜂房灌得满满当当，甜香一路飘到了集市口。甜品铺老板正愁库房堆不下新蜜，干脆贴出了清仓欢迎牌；连带着采蜜伴生的森林草药也有了余量。",
+      "price_modifiers": {
+        "honey": 0.72,
+        "herb": 0.85
+      },
+      "duration_days": 2,
+      "insight_hint": "#周期思维"
+    },
+    {
+      "id": "frost_owl_cold_front",
+      "title": "北风猫头鹰带来提前降温预报！",
+      "content": "邮差猫头鹰抖落翅膀上的薄霜，宣布今晚林间气温将骤降，旅人们纷纷赶在日落前添置御寒行头。裁缝屋的织布机响个不停，照亮冬夜巡逻路的火光用品也跟着紧俏起来。",
+      "price_modifiers": {
+        "cloak": 1.42,
+        "torch": 1.28
+      },
+      "duration_days": 2,
+      "insight_hint": "#风险识别"
+    },
+    {
+      "id": "temple_ruin_expedition",
+      "title": "探险家协会在古林发现隐藏石门！",
+      "content": "几位刚归来的獾族学者神秘兮兮地透露，深林石门后藏着需要特殊火光和护身饰物才能探索的遗迹，消息只在早茶摊悄悄传开。经验老到的商人已经开始暗中囤积下洞装备和稀有古董原料了。",
+      "price_modifiers": {
+        "torch": 1.38,
+        "amber": 1.32
+      },
+      "duration_days": 1,
+      "insight_hint": "#信息差机会"
+    },
+    {
+      "id": "windmill_mill_surplus",
+      "title": "老风车磨坊连轴转出新麦山！",
+      "content": "山脚溪流涨水带动了三座水车和老风车同时运转，刚磨好的雪白面粉一车接一车运进集市仓库。不少早早囤了主粮的摊主正盘算着趁早出手，免得占住货架错过其他好买卖。",
+      "price_modifiers": {
+        "flour": 0.7,
+        "cloak": 0.9
+      },
+      "duration_days": 2,
+      "insight_hint": "#机会成本"
+    },
+    {
+      "id": "caravan_amber_clearance",
+      "title": "北方驼鹿商队带来满车古树松脂！",
+      "content": "铃铛叮当的北方商队翻过雪岭提前抵镇，一次性卸下了整整三大箱晶莹剔透的古树琥珀与厚实织物。宝石摊老板面对突如其来的货源直挠头，精明的买手已经悄悄掏出了钱袋准备低吸。",
+      "price_modifiers": {
+        "amber": 0.68,
+        "cloak": 0.82
+      },
+      "duration_days": 1,
+      "insight_hint": "#逆向思考"
+    },
+    {
+      "id": "lantern_festival_eve",
+      "title": "橡树祈福夜市今晚点亮千盏松明！",
+      "content": "一年一度的林间祈福巡游夜即将拉开帷幕，家家户户都要举着火光绕着老橡树许愿，并献上象征安康的珍稀琥珀挂坠。集市南头已经飘起草药香囊和松脂火光的气息，热闹得像过年一样！",
+      "price_modifiers": {
+        "torch": 1.35,
+        "amber": 1.35,
+        "herb": 1.15
+      },
+      "duration_days": 1,
+      "insight_hint": "#预算控制"
+    }
+  ]
+}

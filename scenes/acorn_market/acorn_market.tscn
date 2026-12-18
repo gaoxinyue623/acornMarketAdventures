@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/acorn_market/acorn_market.gd" id="1_market_script"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="2_player_scene"]
+[ext_resource type="Script" path="res://entities/interactables/puzzle_trigger.gd" id="3_trigger_script"]
+[ext_resource type="Script" path="res://ui/hud/hud.gd" id="4_hud_script"]
+[ext_resource type="Script" path="res://ui/hud/ui_manager.gd" id="5_ui_manager_script"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/acorn_market_panorama.jpg" id="6_town_panorama"]
+[ext_resource type="Texture2D" path="res://entities/npcs/npc_squirrel_banker.png" id="7_squirrel_npc"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_fox.png" id="8_fox_npc"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_badger.png" id="9_badger_npc"]
+[ext_resource type="Texture2D" path="res://data/items/icons/icon_acorn_coin.png" id="10_acorn_icon"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_owl.png" id="11_owl_npc"]
+[ext_resource type="Script" path="res://entities/npcs/npc_dialogue_trigger.gd" id="12_npc_dialogue_trigger"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1320, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(32, 760)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oak_trunk"]
+size = Vector2(250, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bakery_house"]
+size = Vector2(210, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cottage_house"]
+size = Vector2(210, 150)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stall_trigger"]
+radius = 68.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vault_trigger"]
+radius = 62.0
+
+[node name="AcornMarket" type="Node2D"]
+script = ExtResource("1_market_script")
+
+[node name="TownPanorama" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("6_town_panorama")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MapCollisions" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TopBoundary" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(640, -10)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomBoundary" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(640, 730)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftBoundary" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(-10, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightBoundary" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(1290, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="OakTreeTrunkCollider" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(635, 195)
+shape = SubResource("RectangleShape2D_oak_trunk")
+
+[node name="LeftBakeryCollider" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(195, 345)
+shape = SubResource("RectangleShape2D_bakery_house")
+
+[node name="RightCottageCollider" type="CollisionShape2D" parent="MapCollisions"]
+position = Vector2(1065, 315)
+shape = SubResource("RectangleShape2D_cottage_house")
+
+[node name="TriggerOakVault" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(635, 315)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_trigger_script")
+minigame_id = "vault"
+difficulty = 1
+prompt_text = "按 E 打开老橡树金库"
+prompt_label = NodePath("PromptLabel")
+
+[node name="BankerNPC" type="Sprite2D" parent="TriggerOakVault"]
+position = Vector2(46, -6)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_squirrel_npc")
+
+[node name="PromptLabel" type="Label" parent="TriggerOakVault"]
+visible = false
+offset_left = -110.0
+offset_top = -54.0
+offset_right = 110.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 打开老橡树金库"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerOakVault"]
+shape = SubResource("CircleShape2D_vault_trigger")
+
+[node name="TriggerMarketStall" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(785, 475)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_trigger_script")
+minigame_id = "market_trade"
+difficulty = 1
+prompt_text = "按 E 进入集市摊位"
+prompt_label = NodePath("PromptLabel")
+
+[node name="FoxMerchantNPC" type="Sprite2D" parent="TriggerMarketStall"]
+position = Vector2(-24, -10)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("8_fox_npc")
+
+[node name="PromptLabel" type="Label" parent="TriggerMarketStall"]
+visible = false
+offset_left = -110.0
+offset_top = -54.0
+offset_right = 110.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 进入集市摊位"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerMarketStall"]
+shape = SubResource("CircleShape2D_stall_trigger")
+
+[node name="TriggerBakeryShop" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(315, 445)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_trigger_script")
+minigame_id = "market_trade"
+difficulty = 1
+prompt_text = "按 E 与烘焙商铺交易"
+prompt_label = NodePath("PromptLabel")
+
+[node name="BadgerMerchantNPC" type="Sprite2D" parent="TriggerBakeryShop"]
+position = Vector2(28, -8)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("9_badger_npc")
+
+[node name="PromptLabel" type="Label" parent="TriggerBakeryShop"]
+visible = false
+offset_left = -110.0
+offset_top = -54.0
+offset_right = 110.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 与烘焙商铺交易"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerBakeryShop"]
+shape = SubResource("CircleShape2D_stall_trigger")
+
+[node name="TriggerFountainPipe" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(625, 548)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_trigger_script")
+minigame_id = "pipe_connect"
+difficulty = 1
+prompt_text = "按 E 修复集市喷泉管道"
+prompt_label = NodePath("PromptLabel")
+
+[node name="OwlEngineerNPC" type="Sprite2D" parent="TriggerFountainPipe"]
+position = Vector2(-24, -10)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("11_owl_npc")
+
+[node name="PromptLabel" type="Label" parent="TriggerFountainPipe"]
+visible = false
+offset_left = -115.0
+offset_top = -54.0
+offset_right = 115.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 修复集市喷泉管道"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerFountainPipe"]
+shape = SubResource("CircleShape2D_stall_trigger")
+
+[node name="NPCUncleBo" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(500, 330)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("12_npc_dialogue_trigger")
+npc_id = "uncle_bo"
+prompt_text = "按 E 与管家柏叔交谈"
+prompt_label = NodePath("PromptLabel")
+
+[node name="UncleBoSprite" type="Sprite2D" parent="NPCUncleBo"]
+position = Vector2(0, -12)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("7_squirrel_npc")
+
+[node name="PromptLabel" type="Label" parent="NPCUncleBo"]
+visible = false
+offset_left = -110.0
+offset_top = -56.0
+offset_right = 110.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 与管家柏叔交谈"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCUncleBo"]
+shape = SubResource("CircleShape2D_vault_trigger")
+
+[node name="NPCWanderingRedFox" type="Area2D" parent="." node_paths=PackedStringArray("prompt_label")]
+position = Vector2(430, 575)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("12_npc_dialogue_trigger")
+npc_id = "wandering_red_fox"
+prompt_text = "按 E 与流浪商人赤狐交谈"
+prompt_label = NodePath("PromptLabel")
+
+[node name="RedFoxSprite" type="Sprite2D" parent="NPCWanderingRedFox"]
+position = Vector2(0, -12)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("8_fox_npc")
+
+[node name="PromptLabel" type="Label" parent="NPCWanderingRedFox"]
+visible = false
+offset_left = -120.0
+offset_top = -56.0
+offset_right = 120.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(1, 0.97, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "按 E 与流浪商人赤狐交谈"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCWanderingRedFox"]
+shape = SubResource("CircleShape2D_vault_trigger")
+
+[node name="Player" parent="." instance=ExtResource("2_player_scene")]
+position = Vector2(625, 425)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUDPanel" type="ColorRect" parent="UI"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 560.0
+offset_bottom = 50.0
+mouse_filter = 2
+color = Color(0.2902, 0.2157, 0.1569, 0.82)
+
+[node name="HUDAcornIcon" type="TextureRect" parent="UI"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 48.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("10_acorn_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HUDLabel" type="Label" parent="UI" node_paths=PackedStringArray("journal_button")]
+offset_left = 54.0
+offset_top = 16.0
+offset_right = 780.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.14, 0.09, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "第 1 天 | 橡果: 100 | 金橡果: 0 | 体力: 100/100"
+script = ExtResource("4_hud_script")
+journal_button = NodePath("../JournalButton")
+
+[node name="JournalButton" type="Button" parent="UI"]
+offset_left = 1126.0
+offset_top = 11.0
+offset_right = 1266.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 16
+text = "思维手账"
+
+[node name="MinigameLayer" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_ui_manager_script")

@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/vault_panel/vault_panel.gd" id="1_vault_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+[ext_resource type="Texture2D" path="res://entities/npcs/npc_squirrel_banker.png" id="3_squirrel_banker"]
+[ext_resource type="Texture2D" path="res://data/items/icons/icon_acorn_coin.png" id="4_acorn_icon"]
+
+[node name="VaultPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vault_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.1, 0.07, 0.58)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(540, 440)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BannerRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BankerPortrait" type="TextureRect" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+texture = ExtResource("3_squirrel_banker")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBox/BannerRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 24
+text = "老橡树树洞金库"
+
+[node name="SubLabel" type="Label" parent="CenterContainer/PanelContainer/VBox/BannerRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "松鼠行长：“耐心储蓄的橡果，会在春天长出新芽。”"
+
+[node name="AcornBadge" type="TextureRect" parent="CenterContainer/PanelContainer/VBox/BannerRow"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("4_acorn_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WalletLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 16
+text = "钱包橡果余额：100 枚"
+
+[node name="SavingsLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4196, 0.6824, 0.4314, 1)
+theme_override_font_sizes/font_size = 16
+text = "金库存款余额：0 枚"
+
+[node name="RateLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 15
+text = "当前每日发芽利率：5%"
+
+[node name="TipLabel" type="Label" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "把闲置橡果存入树洞金库，每天都能享受复利发芽！"
+autowrap_mode = 3
+
+[node name="DepositBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "存入 50 橡果"
+
+[node name="WithdrawBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "取出 50 橡果"
+
+[node name="NextDayBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "结束今天（推进到下一天）"
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "关闭"
+
+[node name="SproutDialog" type="AcceptDialog" parent="."]
+title = "老橡树发芽播报"
+size = Vector2i(320, 120)
+ok_button_text = "太棒了"
+dialog_text = "今天金库发芽了 0 枚橡果！"

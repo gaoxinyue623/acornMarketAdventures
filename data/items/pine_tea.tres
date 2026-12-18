@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/items/item_data.gd" id="1_item_script"]
+[ext_resource type="Texture2D" path="res://data/items/icons/item_pine_tea.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item_script")
+id = "pine_tea"
+display_name = "云雾松针茶"
+description = "山顶晨雾滋养的清香松针茶礼盒，深受猫头鹰学者与远行商队喜爱。"
+icon = ExtResource("2_icon")
+category = 0
+base_price = 14
+energy_restore = 25

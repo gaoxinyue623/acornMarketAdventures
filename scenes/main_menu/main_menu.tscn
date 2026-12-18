@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1_main_menu_script"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/acorn_market_panorama.jpg" id="2_town_panorama"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="3_parchment_sb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_btn"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.78, 0.46, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54, 0.3, 0.14, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu_script")
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_town_panorama")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WarmTintOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.07, 0.22)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuCard" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(720, 450)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_parchment_sb")
+
+[node name="CardVBox" type="VBoxContainer" parent="CenterContainer/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="CenterContainer/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuCard/CardVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.18, 0.11, 1)
+theme_override_font_sizes/font_size = 38
+text = "《橡果集市奇遇记》"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuCard/CardVBox/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.34, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+text = "“每一枚橡果，都是一次关于智慧与选择的冒险。”"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/MenuCard/CardVBox"]
+layout_mode = 2
+
+[node name="DifficultySection" type="VBoxContainer" parent="CenterContainer/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DifficultyHeader" type="Label" parent="CenterContainer/MenuCard/CardVBox/DifficultySection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.24, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "选择你的旅途挑战难度"
+horizontal_alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="CenterContainer/MenuCard/CardVBox/DifficultySection"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ExploreBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/DifficultySection/DifficultyRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+text = "探索模式（轻松）"
+
+[node name="AdvancedBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/DifficultySection/DifficultyRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "进阶模式"
+
+[node name="HardcoreBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/DifficultySection/DifficultyRow"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "挑战模式（硬核）"
+
+[node name="DifficultyDescLabel" type="Label" parent="CenterContainer/MenuCard/CardVBox/DifficultySection"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.48, 0.31, 1)
+theme_override_font_sizes/font_size = 14
+text = "当前已选【探索模式】：轻松漫步集市，体验基础性价比与满减凑整乐趣。"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterContainer/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/ActionRow"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+disabled = true
+theme_override_font_sizes/font_size = 19
+text = "继续冒险"
+
+[node name="StartBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/ActionRow"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9804, 0.9529, 0.8784, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_start_btn")
+text = "开始冒险"
+
+[node name="QuitBtn" type="Button" parent="CenterContainer/MenuCard/CardVBox/ActionRow"]
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "退出游戏"

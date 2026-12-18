@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/items/item_data.gd" id="1_item_script"]
+[ext_resource type="Texture2D" path="res://data/items/icons/item_truffle_jam.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item_script")
+id = "truffle_jam"
+display_name = "晨露野莓酱"
+description = "酸甜浓郁的森林红野莓果酱，属于让人心情愉悦的精致享受品。"
+icon = ExtResource("2_icon")
+category = 1
+base_price = 22
+energy_restore = 10

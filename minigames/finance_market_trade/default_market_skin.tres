@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MarketTradeSkin" format=3]
+
+[ext_resource type="Script" path="res://minigames/finance_market_trade/market_trade_skin.gd" id="1_skin_script"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_badger.png" id="2_badger"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_fox.png" id="3_fox"]
+[ext_resource type="Texture2D" path="res://entities/npcs/merchant_owl.png" id="4_owl"]
+[ext_resource type="Texture2D" path="res://entities/npcs/npc_squirrel_banker.png" id="5_squirrel"]
+[ext_resource type="Texture2D" path="res://data/items/icons/item_amber_honey.png" id="6_honey"]
+[ext_resource type="Texture2D" path="res://data/items/icons/item_pine_tea.png" id="7_tea"]
+[ext_resource type="Texture2D" path="res://data/items/icons/item_truffle_jam.png" id="8_jam"]
+[ext_resource type="Texture2D" path="res://data/items/icons/icon_acorn_coin.png" id="9_acorn"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="10_parchment_sb"]
+
+[resource]
+script = ExtResource("1_skin_script")
+board_panel_style = ExtResource("10_parchment_sb")
+merchant_portraits = {
+"merchant_badger": ExtResource("2_badger"),
+"merchant_fox": ExtResource("3_fox"),
+"merchant_otter": ExtResource("5_squirrel"),
+"merchant_owl": ExtResource("4_owl")
+}
+commodity_icons = {
+"acorn_flour": ExtResource("9_acorn"),
+"amber_honey": ExtResource("6_honey"),
+"glow_resin": ExtResource("6_honey"),
+"pine_tea": ExtResource("7_tea"),
+"truffle_jam": ExtResource("8_jam")
+}

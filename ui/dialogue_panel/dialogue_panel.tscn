@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/dialogue_panel/dialogue_panel.gd" id="1_dialogue_script"]
+[ext_resource type="StyleBox" path="res://ui/theme/parchment_panel_stylebox.tres" id="2_parchment_sb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait_slot"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.95, 0.9, 0.8, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2902, 0.2157, 0.1569, 0.65)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="DialoguePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dialogue_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.09, 0.06, 0.36)
+
+[node name="BottomAnchor" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="Margin" type="MarginContainer" parent="BottomAnchor"]
+layout_mode = 2
+theme_override_constants/margin_left = 110
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 110
+theme_override_constants/margin_bottom = 28
+
+[node name="DialogBox" type="PanelContainer" parent="BottomAnchor/Margin"]
+custom_minimum_size = Vector2(960, 270)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_parchment_sb")
+
+[node name="ContentRow" type="HBoxContainer" parent="BottomAnchor/Margin/DialogBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PortraitFrame" type="PanelContainer" parent="BottomAnchor/Margin/DialogBox/ContentRow"]
+custom_minimum_size = Vector2(148, 168)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait_slot")
+
+[node name="PortraitRect" type="TextureRect" parent="BottomAnchor/Margin/DialogBox/ContentRow/PortraitFrame"]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FallbackLabel" type="Label" parent="BottomAnchor/Margin/DialogBox/ContentRow/PortraitFrame"]
+visible = false
+layout_mode = 2
+text = "NPC 立绘"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextColumn" type="VBoxContainer" parent="BottomAnchor/Margin/DialogBox/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 21
+text = "NPC 名字"
+
+[node name="CloseBtn" type="Button" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn/HeaderRow"]
+custom_minimum_size = Vector2(72, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "离开"
+
+[node name="BodyLabel" type="Label" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.2902, 0.2157, 0.1569, 1)
+theme_override_font_sizes/font_size = 16
+text = "对话内容加载中……"
+autowrap_mode = 3
+
+[node name="ChoicesBox" type="VBoxContainer" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FooterRow" type="HBoxContainer" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn"]
+layout_mode = 2
+alignment = 2
+
+[node name="NextBtn" type="Button" parent="BottomAnchor/Margin/DialogBox/ContentRow/TextColumn/FooterRow"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "继续 ▸"
