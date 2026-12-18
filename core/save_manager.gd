@@ -33,7 +33,7 @@ func save_game() -> bool:
 		"current_day": EconomyManager.get_current_day(),
 		"difficulty": EventBus.global_difficulty,
 		"economy": EconomyManager.export_save_data(),
-		"market": MarketManager.export_save_data(),
+		"market": _build_market_payload(),
 		"analytics": AnalyticsManager.export_save_data(),
 	}
 
@@ -49,6 +49,19 @@ func save_game() -> bool:
 	file.store_string(json_text)
 	file.flush()
 	return true
+
+
+## 组装 market 存档段：除持久新闻效应外，明确落盘“当日新闻 today_news”与“当日物价 current_prices”，
+## 保证读档后晨报弹窗与商店价格与存档时完全一致（不再重新随机抽取）。
+func _build_market_payload() -> Dictionary:
+	var payload: Dictionary = MarketManager.export_save_data()
+
+	# 双保险：即使 MarketManager 日后调整导出结构，也确保这两个字段一定写入存档
+	if not payload.has("today_news"):
+		payload["today_news"] = MarketManager.get_today_news()
+	if not payload.has("current_prices"):
+		payload["current_prices"] = MarketManager.get_all_prices()
+	return payload
 
 
 ## 从 user://acorn_save.json 读取并恢复游戏状态；成功返回 true，失败或无存档返回 false
@@ -98,11 +111,36 @@ func load_game() -> bool:
 
 	EventBus.set_global_difficulty(loaded_difficulty)
 	EconomyManager.restore_save_data(economy_payload, loaded_day)
-	MarketManager.restore_save_data(market_payload, loaded_day)
+	_restore_market_section(market_payload, loaded_day)
 	AnalyticsManager.restore_save_data(analytics_payload)
 
 	_is_loading = false
 	return true
+
+
+## 恢复集市段（当日新闻 + 物价）。
+## 向后兼容：早期存档可能没有 market / today_news / current_prices 字段，
+## 此时不报错、按存档天数重新生成一条今日新闻与对应物价。
+func _restore_market_section(market_payload: Dictionary, loaded_day: int) -> void:
+	var has_news: bool = _is_valid_dict_payload(market_payload.get("today_news", null))
+	var has_prices: bool = _is_valid_dict_payload(market_payload.get("current_prices", null))
+
+	if not has_news or not has_prices:
+		push_warning(
+			"[SaveManager] 存档缺少当日新闻/物价字段（旧版存档），已按第 %d 天重新生成当日行情"
+			% loaded_day
+		)
+		MarketManager.restore_save_data({}, loaded_day)
+		return
+
+	MarketManager.restore_save_data(market_payload, loaded_day)
+
+
+## 判断存档字段是否为“非空字典”（用于识别旧存档缺失或字段损坏的情况）
+func _is_valid_dict_payload(raw: Variant) -> bool:
+	if typeof(raw) != TYPE_DICTIONARY:
+		return false
+	return not (raw as Dictionary).is_empty()
 
 
 ## 检查本地是否存在有效（非空）存档文件
